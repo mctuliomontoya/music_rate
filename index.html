@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MusicLog — Reseñas</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ======= HEADER ======= -->
+  <header class="app-header">
+    <div class="header-logo">
+      <span class="logo-glyph">♪</span>
+      <div class="logo-text">Music<br>Log</div>
+    </div>
+    <div class="header-center">
+      <div class="header-search">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="search-input" placeholder="Buscar canciones, artistas…">
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-ghost" id="import-btn" title="Importar backup">↑ Import</button>
+      <button class="btn btn-ghost" id="export-btn" title="Exportar backup">↓ Export</button>
+    </div>
+  </header>
+
+  <!-- ======= SIDEBAR ======= -->
+  <aside class="app-sidebar">
+    <nav class="sidebar-nav">
+      <a id="nav-all" class="active">
+        <span class="nav-icon">♪</span> All Songs
+      </a>
+      <a id="nav-playlists">
+        <span class="nav-icon">♫</span> Playlists
+      </a>
+    </nav>
+
+    <div class="sidebar-section-label">Playlists</div>
+    <div class="sidebar-playlists" id="sidebar-playlists">
+      <!-- rendered by JS -->
+    </div>
+
+    <div class="sidebar-bottom">
+      MusicLog v1.0
+    </div>
+  </aside>
+
+  <!-- ======= MAIN CONTENT ======= -->
+  <main class="app-main" id="main-content">
+    <!-- rendered by JS -->
+  </main>
+
+</div>
+
+<!-- ======= MODAL: ADD / EDIT SONG ======= -->
+<div class="modal-overlay" id="modal-song">
+  <div class="modal">
+    <div class="modal-header">
+      <span id="modal-song-title" style="font-family:var(--font-display);font-style:italic;font-size:18px">Nueva reseña</span>
+      <button class="btn btn-ghost" style="padding:4px 10px;font-size:13px" onclick="document.getElementById('modal-song').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- Spotify URL -->
+      <div class="field">
+        <label>Link de Spotify</label>
+        <div class="spotify-input-group">
+          <input type="url" id="song-spotify-url" placeholder="https://open.spotify.com/track/…">
+          <button class="fetch-btn" id="fetch-btn">Obtener</button>
+        </div>
+      </div>
+
+      <!-- Preview -->
+      <div id="song-preview"></div>
+
+      <!-- Title / Artist / Album -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field">
+          <label>Título *</label>
+          <input type="text" id="song-title" placeholder="Nombre de la canción">
+        </div>
+        <div class="field">
+          <label>Artista *</label>
+          <input type="text" id="song-artist" placeholder="Artista">
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field">
+          <label>Álbum</label>
+          <input type="text" id="song-album" placeholder="Álbum">
+        </div>
+        <div class="field">
+          <label>URL portada</label>
+          <input type="url" id="song-cover" placeholder="https://…">
+        </div>
+      </div>
+
+      <!-- Rating -->
+      <div class="field">
+        <label>Calificación</label>
+        <div class="rating-control">
+          <input type="range" class="rating-slider" id="song-rating" min="1" max="10" step="0.1" value="5">
+          <span class="rating-display" id="song-rating-display">5.0</span>
+          <span style="font-size:13px;color:var(--text-muted)">/10</span>
+        </div>
+      </div>
+
+      <!-- Review -->
+      <div class="field">
+        <label>Reseña</label>
+        <textarea id="song-review" placeholder="Escribe lo que piensas de esta canción…"></textarea>
+      </div>
+
+      <!-- Tags -->
+      <div class="field">
+        <label>Tags (separados por coma)</label>
+        <input type="text" id="song-tags" placeholder="indie, favorita, 2024, …">
+      </div>
+
+      <!-- Playlists -->
+      <div class="field">
+        <label>Agregar a playlist</label>
+        <div id="song-playlists"></div>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="document.getElementById('modal-song').classList.remove('open')">Cancelar</button>
+      <button class="btn btn-primary" id="song-save-btn">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= MODAL: SONG DETAIL ======= -->
+<div class="modal-overlay" id="modal-detail">
+  <div class="modal" style="width:min(720px,95vw)">
+    <div class="modal-header">
+      <span style="font-size:11px;letter-spacing:0.1em;color:var(--text-muted);text-transform:uppercase">Detalle</span>
+      <button class="btn btn-ghost" style="padding:4px 10px;font-size:13px" onclick="document.getElementById('modal-detail').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="song-detail">
+        <div>
+          <div class="song-detail-cover" id="detail-cover"></div>
+          <div id="detail-embed" style="margin-top:12px"></div>
+        </div>
+        <div class="song-detail-info">
+          <div class="song-detail-title" id="detail-title"></div>
+          <div class="song-detail-artist" id="detail-artist"></div>
+          <div class="song-detail-album text-muted" id="detail-album"></div>
+          <div class="song-detail-rating-big">
+            <span class="rating-number-big" id="detail-rating"></span>
+            <span class="rating-denom">/10</span>
+          </div>
+          <div class="song-detail-review" id="detail-review"></div>
+          <div class="song-detail-tags" id="detail-tags"></div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px" id="detail-date"></div>
+          <div class="song-detail-actions">
+            <button class="btn btn-ghost" id="detail-edit">✎ Editar</button>
+            <button class="btn btn-ghost" style="color:var(--rating-low);border-color:var(--rating-low)" id="detail-delete">✕ Eliminar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= MODAL: PLAYLIST ======= -->
+<div class="modal-overlay" id="modal-playlist">
+  <div class="modal">
+    <div class="modal-header">
+      <span id="modal-playlist-title" style="font-family:var(--font-display);font-style:italic;font-size:18px">Nueva playlist</span>
+      <button class="btn btn-ghost" style="padding:4px 10px;font-size:13px" onclick="document.getElementById('modal-playlist').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>Nombre *</label>
+        <input type="text" id="pl-name" placeholder="Mi playlist">
+      </div>
+      <div class="field">
+        <label>Descripción</label>
+        <textarea id="pl-description" placeholder="Describe esta colección…" style="min-height:70px"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="document.getElementById('modal-playlist').classList.remove('open')">Cancelar</button>
+      <button class="btn btn-primary" id="pl-save-btn">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= TOAST CONTAINER ======= -->
+<div id="toast-container"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

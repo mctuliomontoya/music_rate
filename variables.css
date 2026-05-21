@@ -1,0 +1,45 @@
+/* ============================================
+   GLOBAL VARIABLES — edit here to retheme fast
+   ============================================ */
+
+:root {
+  /* --- Core Palette --- */
+  --bg:          #0a0a08;        /* main background */
+  --bg-panel:    #0f0f0c;        /* card / panel background */
+  --bg-hover:    #161610;        /* hover state bg */
+  --border:      #1e1e18;        /* subtle borders */
+  --border-mid:  #2a2a22;        /* mid-strength border */
+
+  /* --- Accent (lime green, like the portfolio) --- */
+  --accent:      #c8f135;        /* primary accent */
+  --accent-dim:  #8aaa20;        /* muted accent */
+  --accent-glow: rgba(200,241,53,0.12);
+
+  /* --- Text --- */
+  --text:        #e8e8d8;        /* primary text */
+  --text-mid:    #888878;        /* secondary text */
+  --text-muted:  #44443c;        /* very muted text */
+  --text-accent: var(--accent);
+
+  /* --- Rating colors --- */
+  --rating-high:   #c8f135;      /* 8-10 */
+  --rating-mid:    #f1c435;      /* 5-7.9 */
+  --rating-low:    #f13535;      /* 0-4.9 */
+
+  /* --- Typography --- */
+  --font-display: 'IM Fell English', Georgia, serif;   /* italic titles */
+  --font-body:    'JetBrains Mono', 'Courier New', monospace;
+  --font-ui:      'JetBrains Mono', monospace;
+
+  /* --- Spacing --- */
+  --gap:    24px;
+  --radius: 2px;         /* near-brutalist — very small radius */
+
+  /* --- Transitions --- */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --t:    0.22s;
+
+  /* --- Layout --- */
+  --sidebar-w: 220px;
+  --header-h:  72px;
+}

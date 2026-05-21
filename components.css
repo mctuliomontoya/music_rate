@@ -1,0 +1,491 @@
+/* ============================================
+   COMPONENTS
+   ============================================ */
+
+@import './variables.css';
+
+/* ---- Song Card (grid view) ---- */
+.song-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--t) var(--ease);
+  position: relative;
+}
+.song-card:hover {
+  border-color: var(--border-mid);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.song-card-cover {
+  aspect-ratio: 1;
+  overflow: hidden;
+  position: relative;
+  background: var(--bg-hover);
+}
+.song-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease);
+}
+.song-card:hover .song-card-cover img {
+  transform: scale(1.04);
+}
+.song-card-cover .no-cover {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  color: var(--text-muted);
+}
+
+.song-card-rating {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.song-card-body {
+  padding: 12px;
+}
+.song-card-title {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.song-card-artist {
+  font-size: 11px;
+  color: var(--text-mid);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.song-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.song-card-date {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+.song-card-actions {
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity var(--t);
+}
+.song-card:hover .song-card-actions {
+  opacity: 1;
+}
+.song-card-actions button {
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 2px 4px;
+  transition: color var(--t);
+}
+.song-card-actions button:hover {
+  color: var(--accent);
+}
+
+/* ---- List row thumbnail ---- */
+.song-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--bg-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--text-muted);
+}
+.song-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- Song detail view ---- */
+.song-detail {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+  padding: 8px 0;
+}
+
+.song-detail-cover {
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-hover);
+  border: 1px solid var(--border-mid);
+}
+.song-detail-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.song-detail-cover .no-cover {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  color: var(--text-muted);
+}
+
+.song-detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.song-detail-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text);
+}
+.song-detail-artist {
+  font-size: 14px;
+  color: var(--text-mid);
+}
+.song-detail-album {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.song-detail-rating-big {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 4px 0;
+}
+.rating-number-big {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--accent);
+}
+.rating-denom {
+  font-size: 18px;
+  color: var(--text-muted);
+}
+
+.song-detail-review {
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.7;
+  padding: 16px;
+  border-left: 2px solid var(--accent);
+  background: var(--accent-glow);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.song-detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.song-detail-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* ---- Playlist card ---- */
+.playlist-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  cursor: pointer;
+  transition: all var(--t) var(--ease);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.playlist-card:hover {
+  border-color: var(--border-mid);
+  background: var(--bg-hover);
+}
+.playlist-card.active {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.playlist-card-mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-hover);
+  margin-bottom: 4px;
+}
+.mosaic-cell {
+  overflow: hidden;
+  background: var(--bg-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--text-muted);
+}
+.mosaic-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.playlist-card-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+.playlist-card-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ---- Rating slider ---- */
+.rating-control {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.rating-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 4px;
+  background: var(--border-mid);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+.rating-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+.rating-display {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 28px;
+  color: var(--accent);
+  min-width: 44px;
+  text-align: right;
+  line-height: 1;
+}
+
+/* ---- Spotify link input ---- */
+.spotify-input-group {
+  display: flex;
+  gap: 0;
+}
+.spotify-input-group input {
+  flex: 1;
+  border-right: none;
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+.spotify-input-group .fetch-btn {
+  padding: 0 16px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  transition: background var(--t);
+  white-space: nowrap;
+}
+.spotify-input-group .fetch-btn:hover {
+  background: #d4f84a;
+}
+.spotify-input-group .fetch-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---- Fetched preview card ---- */
+.song-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background: var(--bg-hover);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius);
+  margin-top: 4px;
+}
+.song-preview img {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+.song-preview-info { flex: 1; min-width: 0; }
+.song-preview-title {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.song-preview-artist {
+  font-size: 11px;
+  color: var(--text-mid);
+}
+
+/* ---- Spotify badge ---- */
+.spotify-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: #1DB954;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.spotify-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1DB954;
+}
+
+/* ---- Filter bar ---- */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--gap);
+  flex-wrap: wrap;
+}
+.filter-chip {
+  padding: 5px 12px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--t);
+}
+.filter-chip:hover {
+  border-color: var(--border-mid);
+  color: var(--text-mid);
+}
+.filter-chip.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-glow);
+}
+
+/* ---- Loader ---- */
+.loader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.loader-dots {
+  display: flex;
+  gap: 4px;
+}
+.loader-dots span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: dotPulse 1.2s ease-in-out infinite;
+}
+.loader-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loader-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dotPulse {
+  0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+  40%           { opacity: 1;   transform: scale(1); }
+}
+
+/* ---- Context menu ---- */
+.context-menu {
+  position: fixed;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius);
+  padding: 4px 0;
+  z-index: 500;
+  min-width: 160px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+.context-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  font-size: 12px;
+  color: var(--text-mid);
+  cursor: pointer;
+  transition: all var(--t);
+}
+.context-menu-item:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+.context-menu-item.danger:hover {
+  color: var(--rating-low);
+}
+.context-menu-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 0;
+}
+
+/* ---- Sort select ---- */
+.sort-select {
+  padding: 6px 10px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--text-mid);
+  cursor: pointer;
+}
+.sort-select:hover { border-color: var(--border-mid); }
